@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista Tukura - Mayo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #2D6A4F;
+  --verde-claro: #52B788;
+  --verde-palido: #D8F3DC;
+  --crema: #FEFAE0;
+  --arena: #F5EDD4;
+  --marron: #6B4226;
+  --texto: #1B1B1B;
+  --texto-suave: #5C5C5C;
+  --borde: #D9CEB0;
+  --blanco: #FFFFFF;
+  --rojo: #C0392B;
+  --whatsapp: #25D366;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--verde);
+  color: white;
+  padding: 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.header-logo h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+.header-logo p {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+.header-contacto {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.header-contacto a { color: white; text-decoration: none; }
+.header-contacto a:hover { text-decoration: underline; }
+
+.cart-toggle-btn {
+  background: var(--verde-claro);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.cart-toggle-btn:hover { background: #3da070; }
+.cart-badge {
+  background: white;
+  color: var(--verde);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* BARRA DE BUSQUEDA Y FILTROS */
+.filtros-bar {
+  background: var(--arena);
+  border-bottom: 1px solid var(--borde);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 73px;
+  z-index: 90;
+}
+.filtros-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.search-box {
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.8rem;
+  border: 1.5px solid var(--borde);
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  background: white;
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box input:focus { border-color: var(--verde-claro); }
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+.search-clear {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+  display: none;
+  padding: 0;
+}
+
+/* CATEGORIAS - FIX: flex-wrap para mostrar todas */
+.categorias-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 2px;
+}
+
+.cat-btn {
+  background: white;
+  border: 1.5px solid var(--borde);
+  border-radius: 50px;
+  padding: 0.4rem 1rem;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--texto-suave);
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.cat-btn:hover { border-color: var(--verde-claro); color: var(--verde); }
+.cat-btn.active {
+  background: var(--verde);
+  color: white;
+  border-color: var(--verde);
+}
+
+/* LAYOUT */
+.main-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* PRODUCTOS */
+.productos-col {}
+
+.info-envio {
+  background: var(--verde-palido);
+  border: 1px solid var(--verde-claro);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--verde);
+  line-height: 1.6;
+}
+.info-envio strong { font-weight: 600; }
+
+.categoria-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--marron);
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--borde);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.categoria-titulo:first-child { margin-top: 0; }
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.producto-card {
+  background: white;
+  border: 1.5px solid var(--borde);
+  border-radius: 14px;
+  padding: 1rem;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.producto-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-color: var(--verde-claro);
+}
+.producto-card.sin-stock {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.producto-card.sin-stock .prod-stock-badge {
+  display: inline-block;
+}
+
+.prod-codigo {
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+.prod-nombre {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--texto);
+}
+.prod-precio {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--verde);
+}
+.prod-unidad {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+.prod-stock-badge {
+  display: none;
+  background: #f8d7da;
+  color: var(--rojo);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 50px;
+}
+
+.cantidad-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: auto;
+}
+.cantidad-select {
+  flex: 1;
+  border: none;
+  background: white;
+  padding: 0.5rem 0.4rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: var(--texto);
+  outline: none;
+  cursor: pointer;
+  min-width: 0;
+}
+.btn-agregar {
+  background: var(--verde);
+  color: white;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.btn-agregar:hover { background: var(--verde-claro); }
+.btn-agregar.agregado { background: var(--verde-claro); }
+
+/* SIN RESULTADOS */
+.sin-resultados {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--texto-suave);
+  display: none;
+}
+.sin-resultados.visible { display: block; }
+
+/* CARRITO */
+.carrito-col {
+  position: sticky;
+  top: 155px;
+}
+
+.carrito-box {
+  background: white;
+  border: 1.5px solid var(--borde);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.carrito-header {
+  background: var(--verde);
+  color: white;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.carrito-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+}
+.btn-vaciar {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s;
+}
+.btn-vaciar:hover { background: rgba(255,255,255,0.35); }
+
+/* BARRA MONTO MINIMO */
+.progreso-envio {
+  padding: 1rem 1.25rem;
+  background: var(--arena);
+  border-bottom: 1px solid var(--borde);
+}
+.progreso-label {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+}
+.progreso-label span { font-weight: 600; color: var(--verde); }
+.progreso-bar-bg {
+  height: 8px;
+  background: #e0dac8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progreso-bar {
+  height: 100%;
+  background: var(--verde-claro);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* DATOS CLIENTE */
+.datos-cliente {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--borde);
+}
+.datos-cliente label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  display: block;
+  margin-bottom: 0.3rem;
+  margin-top: 0.6rem;
+}
+.datos-cliente label:first-child { margin-top: 0; }
+.datos-cliente input, .datos-cliente textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--borde);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: var(--texto);
+  background: var(--crema);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+.datos-cliente input:focus, .datos-cliente textarea:focus { border-color: var(--verde-claro); }
+
+/* ITEMS CARRITO */
+.carrito-items {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 0.75rem 1.25rem;
+}
+.carrito-vacio {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f0ece0;
+  gap: 0.5rem;
+  animation: slideIn 0.2s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.carrito-item:last-child { border-bottom: none; }
+.item-info { flex: 1; min-width: 0; }
+.item-nombre {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-detalle {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  margin-top: 2px;
+}
+.item-precio {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--verde);
+  white-space: nowrap;
+}
+.btn-quitar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 1rem;
+  padding: 0 0 0 0.3rem;
+  transition: color 0.2s;
+  line-height: 1;
+}
+.btn-quitar:hover { color: var(--rojo); }
+
+/* TOTAL */
+.carrito-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1.5px solid var(--borde);
+  background: var(--arena);
+}
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.total-label { font-size: 0.9rem; color: var(--texto-suave); }
+.total-valor {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--whatsapp);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  text-decoration: none;
+}
+.btn-whatsapp:hover { background: #1ebe5d; }
+.btn-whatsapp:active { transform: scale(0.98); }
+.btn-whatsapp svg { width: 22px; height: 22px; fill: white; }
+
+/* CARRITO MOBILE OVERLAY */
+.carrito-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+.carrito-overlay.abierto { display: block; }
+.carrito-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 20px 20px 0 0;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 201;
+}
+.carrito-overlay.abierto .carrito-drawer {
+  transform: translateY(0);
+}
+
+/* FLOATING CART BTN MOBILE */
+.fab-carrito {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 150;
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+.fab-badge {
+  background: var(--verde-claro);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .carrito-col { display: none; }
+  .fab-carrito { display: flex; }
+  .filtros-bar { top: 65px; }
+  header { padding: 1rem; }
+  .header-logo h1 { font-size: 1.4rem; }
+  .header-contacto { display: none; }
+  .cart-toggle-btn { display: none; }
+}
+
+@media (max-width: 600px) {
+  .productos-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 400px) {
+  .productos-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-logo">
+      <h1>🌿 Tukura</h1>
+      <p>Mayo 2026 · Precios modificables sin previo aviso</p>
+    </div>
+    <div class="header-contacto">
+      <a href="tel:1133485591">📞 11 3348-5591</a>
+      <a href="mailto:niconehuen2007@gmail.com">✉️ niconehuen2007@gmail.com</a>
+    </div>
+    <button class="cart-toggle-btn" onclick="toggleCarrito()">
+      🛒 Mi Pedido
+      <span class="cart-badge" id="badge-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- FILTROS -->
+<div class="filtros-bar">
+  <div class="filtros-inner">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="buscador" placeholder="Buscar producto..." oninput="filtrar()" />
+      <button class="search-clear" id="search-clear" onclick="limpiarBusqueda()">✕</button>
+    </div>
+    <div class="categorias-scroll" id="categorias-scroll"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-layout">
+  <div class="productos-col">
+    <div class="info-envio">
+      🚚 <strong>Envío sin cargo</strong> a Zona Norte GBA (Vicente López, San Isidro, San Martín, San Fernando, Tigre) y Zona Norte CABA · Monto mínimo: <strong>$25.000</strong>
+      <br>💳 Pagos: Efectivo, Transferencia, Mercado Pago
+    </div>
+    <div id="productos-container"></div>
+    <div class="sin-resultados" id="sin-resultados">
+      <p style="font-size:2rem">🔍</p>
+      <p style="margin-top:0.5rem">No se encontraron productos</p>
+    </div>
+  </div>
+
+  <!-- CARRITO DESKTOP -->
+  <div class="carrito-col">
+    <div class="carrito-box" id="carrito-desktop">
+      <div class="carrito-header">
+        <h2>🛒 Mi Pedido</h2>
+        <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar</button>
+      </div>
+      <div class="progreso-envio">
+        <div class="progreso-label">
+          <span id="progreso-texto">$0 / $25.000 para envío gratis</span>
+          <span id="progreso-pct">0%</span>
+        </div>
+        <div class="progreso-bar-bg"><div class="progreso-bar" id="progreso-bar"></div></div>
+      </div>
+      <div class="datos-cliente">
+        <label>Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre" />
+        <label>Dirección / Barrio</label>
+        <input type="text" id="direccion" placeholder="Ej: Palermo, CABA" />
+      </div>
+      <div class="carrito-items" id="carrito-items">
+        <div class="carrito-vacio">Seleccioná productos para armar tu pedido</div>
+      </div>
+      <div class="carrito-footer">
+        <div class="total-row">
+          <span class="total-label">Total estimado</span>
+          <span class="total-valor" id="total-valor">$0</span>
+        </div>
+        <a href="#" class="btn-whatsapp" id="btn-whatsapp" onclick="enviarWhatsapp(event)">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar pedido por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAB MOBILE -->
+<button class="fab-carrito" id="fab-carrito" onclick="abrirDrawer()">
+  🛒 Pedido
+  <span class="fab-badge" id="fab-badge">0</span>
+</button>
+
+<!-- DRAWER MOBILE -->
+<div class="carrito-overlay" id="carrito-overlay" onclick="cerrarDrawer(event)">
+  <div class="carrito-drawer">
+    <div class="carrito-header" style="border-radius:20px 20px 0 0">
+      <h2>🛒 Mi Pedido</h2>
+      <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar</button>
+    </div>
+    <div class="progreso-envio">
+      <div class="progreso-label">
+        <span id="progreso-texto-m">$0 / $25.000 para envío gratis</span>
+        <span id="progreso-pct-m">0%</span>
+      </div>
+      <div class="progreso-bar-bg"><div class="progreso-bar" id="progreso-bar-m"></div></div>
+    </div>
+    <div class="datos-cliente">
+      <label>Nombre</label>
+      <input type="text" id="nombre-m" placeholder="Tu nombre" />
+      <label>Dirección / Barrio</label>
+      <input type="text" id="direccion-m" placeholder="Ej: Palermo, CABA" />
+    </div>
+    <div class="carrito-items" id="carrito-items-m" style="max-height:250px">
+      <div class="carrito-vacio">Seleccioná productos para armar tu pedido</div>
+    </div>
+    <div class="carrito-footer">
+      <div class="total-row">
+        <span class="total-label">Total estimado</span>
+        <span class="total-valor" id="total-valor-m">$0</span>
+      </div>
+      <a href="#" class="btn-whatsapp" onclick="enviarWhatsapp(event)">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="white"/></svg>
+        Enviar pedido por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+const MINIMO_ENVIO = 25000;
+const WHATSAPP_NUM = '5491133485591';
+
+const CATEGORIAS = [
+  { id: 'frutos', nombre: '🥜 Frutos Secos', icono: '🥜' },
+  { id: 'mix', nombre: '🎲 Mix Frutos Secos', icono: '🎲' },
+  { id: 'semillas', nombre: '🌾 Semillas y Harinas', icono: '🌾' },
+  { id: 'frutascongeladas', nombre: '🍓 Frutas Congeladas', icono: '🍓' },
+  { id: 'verdurascongeladas', nombre: '🥦 Verduras Congeladas', icono: '🥦' },
+  { id: 'especiales', nombre: '⭐ Especiales Congelados', icono: '⭐' },
+  { id: 'legumbres', nombre: '🫘 Legumbres y Cereales', icono: '🫘' },
+  { id: 'especias', nombre: '🌶️ Especias', icono: '🌶️' },
+  { id: 'desayuno', nombre: '☀️ Desayuno', icono: '☀️' },
+  { id: 'confituras', nombre: '🍫 Confituras', icono: '🍫' },
+  { id: 'frutasdesh', nombre: '🍑 Frutas Deshidratadas', icono: '🍑' },
+  { id: 'varios', nombre: '🫙 Varios', icono: '🫙' },
+];
+
+const PRODUCTOS = [
+  // FRUTOS SECOS
+  { id:'4', cat:'frutos', nombre:'Nueces Peladas Blancas Mariposa', precio:25000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'5', cat:'frutos', nombre:'Nueces Peladas Cuartos Doradas', precio:23800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1', cat:'frutos', nombre:'Nueces con Cáscara 34/36', precio:0, unidad:'kg', stock:false },
+  { id:'3', cat:'frutos', nombre:'Nueces de Pecán Mariposa', precio:33000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'14', cat:'frutos', nombre:'Almendras Peladas Non Pareil Medianas', precio:28500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'15', cat:'frutos', nombre:'Almendra Guará Chica Nacional', precio:25500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'11', cat:'frutos', nombre:'Avellanas Enteras', precio:44000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'18', cat:'frutos', nombre:'Pasas Flame Sin Semilla', precio:7500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'90', cat:'frutos', nombre:'Pasas de Uva Jumbo Sin Semilla Mediana', precio:8500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'92', cat:'frutos', nombre:'Pasas de Uva Rubias S/S', precio:11000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'444', cat:'frutos', nombre:'Maní Repelado Tostado con Sal', precio:4000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'71', cat:'frutos', nombre:'Maní Repelado Tostado Sin Sal', precio:4000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'72', cat:'frutos', nombre:'Maní Japonés Crocante', precio:6000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'74', cat:'frutos', nombre:'Maíz Crocante Salado', precio:18000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'923', cat:'frutos', nombre:'Castaña de Cajú Natural (Brasil)', precio:23500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'87', cat:'frutos', nombre:'Castaña de Cajú Tostada (Brasil)', precio:0, unidad:'kg', stock:false },
+  { id:'88', cat:'frutos', nombre:'Castaña de Pará Entera Pelada', precio:40000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'93', cat:'frutos', nombre:'Pistachos con Cáscara Tostado y Salado', precio:46000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'9301', cat:'frutos', nombre:'Pistachos Naturales Pelados', precio:76000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'75', cat:'frutos', nombre:'Maní Vaina Mediano (con Cáscara)', precio:4500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  // MIX
+  { id:'302', cat:'mix', nombre:'Mix Frutas c/Pasas (Pasas, Nueces, Alm., Avell., Maní)', precio:10500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2038', cat:'mix', nombre:'Mix Europeo (Nueces, Almend., Pasas, Bananas Chips, Maní)', precio:10400, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'733', cat:'mix', nombre:'Mix Patagónico (Arán., Maní S/S, Almendras, Nueces y Pasas)', precio:10400, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'822', cat:'mix', nombre:'Mix Salado (Maíz Cro., Maní c/s., Castañas, Almendras, Gir.)', precio:10200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2040', cat:'mix', nombre:'Mix Kids (Pasas, Nuez, Alm., Banan., Lentej. Choc., Maní)', precio:10000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2039', cat:'mix', nombre:'Mix Frutos Sin Maní (Almend., Nueces, Cajú Nat. y Avellana)', precio:24000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'852', cat:'mix', nombre:'Frutos Secos Mix (Nueces, Cajú, Almend., Avellanas, Maní)', precio:21000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'853', cat:'mix', nombre:'Mix Pan Dulce (Nueces, Almendra, Pasas y Frutas Nevadas)', precio:18000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  // SEMILLAS Y HARINAS
+  { id:'48', cat:'semillas', nombre:'Semilla de Sésamo Integral', precio:5300, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'49', cat:'semillas', nombre:'Semilla de Sésamo Blanco', precio:11500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'50', cat:'semillas', nombre:'Semilla de Sésamo Negro', precio:0, unidad:'kg', stock:false },
+  { id:'514', cat:'semillas', nombre:'Semilla de Amaranto', precio:9500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'61', cat:'semillas', nombre:'Girasol Pelado Premium', precio:6200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'99', cat:'semillas', nombre:'Semilla de Chía 1ª Selección', precio:12000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'131', cat:'semillas', nombre:'Semilla de Amapola', precio:19500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'202', cat:'semillas', nombre:'Semilla de Quinoa Real Blanca (Perú)', precio:13500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'202R', cat:'semillas', nombre:'Semilla de Quinoa Roja', precio:13000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'202N', cat:'semillas', nombre:'Semilla de Quinoa Negra', precio:13000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'458', cat:'semillas', nombre:'Semilla de Zapallo', precio:22000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1004', cat:'semillas', nombre:'Semilla de Lino Marrón', precio:4500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1005', cat:'semillas', nombre:'Semilla de Mijo', precio:4500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2334', cat:'semillas', nombre:'Semilla de Anís', precio:22000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2130', cat:'semillas', nombre:'Mix de Semillas (Girasol, Lino, Sésamo Int., Chía)', precio:4000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1471', cat:'semillas', nombre:'Harina Integral Orgánica', precio:3500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2399', cat:'semillas', nombre:'Harina de Almendras', precio:5200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2400', cat:'semillas', nombre:'Harina de Arroz Blanco', precio:3000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2401', cat:'semillas', nombre:'Harina de Arroz Yamaní Integral', precio:3500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'3910', cat:'semillas', nombre:'Harina de Avena', precio:3000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'3911', cat:'semillas', nombre:'Salvado de Avena Sin TACC', precio:5000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'3912', cat:'semillas', nombre:'Salvado de Trigo Fino', precio:0, unidad:'kg', stock:false },
+  { id:'3781', cat:'semillas', nombre:'Harina de Coco', precio:5500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1210', cat:'semillas', nombre:'Harina Integral de Trigo Sarraceno', precio:7500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'8410', cat:'semillas', nombre:'Harina de Garbanzo', precio:2500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'672', cat:'semillas', nombre:'Harina de Algarroba Tostada', precio:5500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1211', cat:'semillas', nombre:'Avena Instantánea', precio:2800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1200', cat:'semillas', nombre:'Avena Extra Fina', precio:2900, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1212', cat:'semillas', nombre:'Avena Arrollada Orgánica Campo Claro', precio:7500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1311', cat:'semillas', nombre:'Fécula de Mandioca', precio:3400, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1312', cat:'semillas', nombre:'Fariña de Mandioca', precio:0, unidad:'kg', stock:false },
+  { id:'1313', cat:'semillas', nombre:'Fécula de Maíz', precio:3600, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2422', cat:'semillas', nombre:'Harina de Centeno Orgánica', precio:3800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2433', cat:'semillas', nombre:'Harina de Lino', precio:3600, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2434', cat:'semillas', nombre:'Harina de Chía', precio:3000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'3782', cat:'semillas', nombre:'Harina de Pistacho', precio:0, unidad:'kg', stock:false },
+  { id:'357', cat:'semillas', nombre:'Germen de Trigo', precio:3900, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  // FRUTAS CONGELADAS
+  { id:'FRC1', cat:'frutascongeladas', nombre:'Frutillas', precio:5200, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC2', cat:'frutascongeladas', nombre:'Arándanos', precio:7700, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC3', cat:'frutascongeladas', nombre:'Moras', precio:6800, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC4', cat:'frutascongeladas', nombre:'Frambuesas', precio:15800, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC5', cat:'frutascongeladas', nombre:'Mix Frambuesas, Moras y Arándanos', precio:9500, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC6', cat:'frutascongeladas', nombre:'Mango Trozos', precio:6300, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC7', cat:'frutascongeladas', nombre:'Maracuyá Con/Sin Semilla (Pulpa)', precio:14000, unidad:'1 kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC8', cat:'frutascongeladas', nombre:'Ananá', precio:8000, unidad:'1/2 kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC9', cat:'frutascongeladas', nombre:'Acaí Pulpa en Bloque', precio:20000, unidad:'1 KG', opciones:['1','2','3','4','5'] },
+  { id:'FRC10', cat:'frutascongeladas', nombre:'Mix Tropical: Ananá, Mango y Durazno', precio:7000, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'FRC11', cat:'frutascongeladas', nombre:'Mango Pulpa', precio:0, unidad:'1 Kg', stock:false },
+  { id:'FRC12', cat:'frutascongeladas', nombre:'Mix Frambuesas, Moras, Arándanos y Frutillas', precio:8200, unidad:'1/2 K', opciones:['1','2','3','4','5'] },
+  { id:'FRC13', cat:'frutascongeladas', nombre:'Cereza Sin Carozo', precio:0, unidad:'1/2 Kg', stock:false },
+  { id:'FRC15', cat:'frutascongeladas', nombre:'Limón en Rodajas', precio:0, unidad:'1/2 Kg', stock:false },
+  { id:'FRC16', cat:'frutascongeladas', nombre:'Melón en Trozos', precio:0, unidad:'1/2 Kg', stock:false },
+  { id:'FRC17', cat:'frutascongeladas', nombre:'Durazno en Rodajas', precio:5200, unidad:'1/2 Kilo', opciones:['1','2','3','4','5'] },
+  { id:'FRC18', cat:'frutascongeladas', nombre:'Pulpa de Lima', precio:0, unidad:'1 Kilo', stock:false },
+  // VERDURAS CONGELADAS
+  { id:'VRC1', cat:'verdurascongeladas', nombre:'Brócoli', precio:4400, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC2', cat:'verdurascongeladas', nombre:'Chaucha', precio:5000, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC3', cat:'verdurascongeladas', nombre:'Choclo Grano', precio:3200, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC4', cat:'verdurascongeladas', nombre:'Espinaca', precio:3500, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC5', cat:'verdurascongeladas', nombre:'Morrón Rojo', precio:5500, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC6', cat:'verdurascongeladas', nombre:'Zanahoria Cubeteada', precio:3200, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC7', cat:'verdurascongeladas', nombre:'Cebolla Cubeteada', precio:3900, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC9', cat:'verdurascongeladas', nombre:'Papa Bastón', precio:3600, unidad:'700g', opciones:['1','2','3','4','5'] },
+  { id:'VRC10', cat:'verdurascongeladas', nombre:'Champiñón Laminado', precio:5600, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC11', cat:'verdurascongeladas', nombre:'Arvejas IQF', precio:3200, unidad:'1/2 Kg', opciones:['1','2','3','4','5'] },
+  { id:'VRC12', cat:'verdurascongeladas', nombre:'Mix Sopa de Vegetales IQF', precio:3100, unidad:'1/2 K', opciones:['1','2','3','4','5'] },
+  { id:'VRC13', cat:'verdurascongeladas', nombre:'Mix Primavera IQF', precio:3600, unidad:'1/2 K', opciones:['1','2','3','4','5'] },
+  { id:'VRC14', cat:'verdurascongeladas', nombre:'Palta en Trozos', precio:11500, unidad:'1/2 K', opciones:['1','2','3','4','5'] },
+  { id:'VRC15', cat:'verdurascongeladas', nombre:'Zucchini Cubeteado', precio:2900, unidad:'1/2 K', opciones:['1','2','3','4','5'] },
+  { id:'VRC17', cat:'verdurascongeladas', nombre:'Mix Tarta de Espinaca', precio:4400, unidad:'1/2 K', opciones:['1','2','3','4','5'] },
+  { id:'VRC18', cat:'verdurascongeladas', nombre:'Mix Tarta de Zucchini', precio:3600, unidad:'1/2 K', opciones:['1','2','3','4','5'] },
+  // ESPECIALES CONGELADOS
+  { id:'FRC001', cat:'especiales', nombre:'Franui Frambuesa Bañada Pote', precio:8500, unidad:'150 GR', opciones:['1','2','3','4','5'] },
+  { id:'FRC002', cat:'especiales', nombre:'Franui Free (Sin Azúcar, Leche ni Gluten)', precio:8500, unidad:'150 GR', opciones:['1','2','3','4','5'] },
+  { id:'FRC002B', cat:'especiales', nombre:'Rawbits Maní Saludable Sin Azúcar', precio:7500, unidad:'120 GR', opciones:['1','2','3','4','5'] },
+  { id:'FRC003', cat:'especiales', nombre:'Rawbits Banana Saludable Sin Azúcar', precio:7500, unidad:'120 GR', opciones:['1','2','3','4','5'] },
+  // LEGUMBRES Y CEREALES
+  { id:'56', cat:'legumbres', nombre:'Lentejón', precio:5200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'55', cat:'legumbres', nombre:'Lentejas', precio:3900, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'555', cat:'legumbres', nombre:'Lentejas Turcas', precio:8000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1422', cat:'legumbres', nombre:'Garbanzo', precio:3800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'57', cat:'legumbres', nombre:'Porotos Colorados Dark', precio:7800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1649', cat:'legumbres', nombre:'Porotos Alubia', precio:7200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1654', cat:'legumbres', nombre:'Poroto Manteca', precio:0, unidad:'kg', stock:false },
+  { id:'1648', cat:'legumbres', nombre:'Porotos Adzuki', precio:4300, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1653', cat:'legumbres', nombre:'Porotos Negros', precio:4200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1650', cat:'legumbres', nombre:'Porotos Mung', precio:3200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'1655', cat:'legumbres', nombre:'Porotos Pallares', precio:8500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'LEG031', cat:'legumbres', nombre:'Maíz Partido Blanco', precio:5500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'LEG030', cat:'legumbres', nombre:'Maíz Pisingayo', precio:3000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2508', cat:'legumbres', nombre:'Trigo Sarraceno', precio:7000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2021', cat:'legumbres', nombre:'Trigo Burgol Fino Ararat', precio:6600, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2022', cat:'legumbres', nombre:'Trigo Burgol Grueso Ararat', precio:6600, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2020', cat:'legumbres', nombre:'Cous-Cous Ararat', precio:7500, unidad:'1/2 Kg Paquete', opciones:['1','2','3','4','5'] },
+  { id:'2088', cat:'legumbres', nombre:'Soja Texturizada', precio:3800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'796', cat:'legumbres', nombre:'Arroz Integral', precio:3800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2018', cat:'legumbres', nombre:'Arroz Blanco Largo Fino 00000', precio:4200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2017', cat:'legumbres', nombre:'Arroz Yamaní Integral', precio:4000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2023', cat:'legumbres', nombre:'Arroz Yamaní Blanco', precio:6000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'988', cat:'legumbres', nombre:'Arroz Basmati', precio:9500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'990', cat:'legumbres', nombre:'Arroz Koshihikari', precio:5000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'994', cat:'legumbres', nombre:'Arroz Negro', precio:8000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'991', cat:'legumbres', nombre:'Arroz Fortuna 5%', precio:5200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  // ESPECIAS
+  { id:'27', cat:'especias', nombre:'Adobo para Pizza', precio:1100, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'29', cat:'especias', nombre:'Ají Molido', precio:1300, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'201', cat:'especias', nombre:'Ajo Granulado', precio:2200, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'20101', cat:'especias', nombre:'Ajo en Polvo', precio:1500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'205', cat:'especias', nombre:'Azafrán (España)', precio:4500, unidad:'0,2g', opciones:['1','2','3','4','5'] },
+  { id:'32', cat:'especias', nombre:'Canela Molida', precio:2000, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'47', cat:'especias', nombre:'Cebolla de Verdeo', precio:3000, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'33', cat:'especias', nombre:'Chimichurri', precio:1500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'34', cat:'especias', nombre:'Comino Molido', precio:1400, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'129', cat:'especias', nombre:'Cúrcuma', precio:1200, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'1301', cat:'especias', nombre:'Curry Suave India', precio:1200, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'1302', cat:'especias', nombre:'Curry Picante India', precio:1700, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'2333', cat:'especias', nombre:'Clavo de Olor Molido', precio:0, unidad:'50 Grs', stock:false },
+  { id:'2338', cat:'especias', nombre:'Anís Estrellado', precio:4000, unidad:'50 Grs', opciones:['1','2','3','4','5'] },
+  { id:'2340', cat:'especias', nombre:'Hibiscus (Flor de Jamaica)', precio:3200, unidad:'100 Grs', opciones:['1','2','3','4','5'] },
+  { id:'1481', cat:'especias', nombre:'Jengibre Molido', precio:2400, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'3705', cat:'especias', nombre:'Nuez Moscada Molida', precio:2500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'39', cat:'especias', nombre:'Orégano Nacional 1er Corte', precio:1600, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'7701', cat:'especias', nombre:'Pimentón Ahumado', precio:1600, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'41', cat:'especias', nombre:'Pimentón Dulce', precio:1800, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'43', cat:'especias', nombre:'Pimienta Blanca Molida', precio:2700, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'4402', cat:'especias', nombre:'Pimienta Blanca en Granos', precio:5000, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'4401', cat:'especias', nombre:'Pimienta Negra Molida', precio:2400, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'44', cat:'especias', nombre:'Pimienta Negra en Granos', precio:3500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'40', cat:'especias', nombre:'Pimientas Surtidas en Grano', precio:5200, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'45', cat:'especias', nombre:'Perejil', precio:1600, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'46', cat:'especias', nombre:'Provenzal', precio:1500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'51', cat:'especias', nombre:'Tomillo', precio:2500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'51B', cat:'especias', nombre:'Romero', precio:2500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'365', cat:'especias', nombre:'Laurel en Hojas', precio:0, unidad:'50 GRS', stock:false },
+  { id:'2337', cat:'especias', nombre:'Cebolla en Escamas', precio:0, unidad:'100 GRS', stock:false },
+  { id:'2339', cat:'especias', nombre:'Cebolla en Polvo', precio:1500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  // DESAYUNO
+  { id:'2079', cat:'desayuno', nombre:'Copos de Maíz con Azúcar', precio:6600, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2080', cat:'desayuno', nombre:'Copos de Maíz Sin Azúcar', precio:6400, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'506', cat:'desayuno', nombre:'Bastoncitos de Salvado de Trigo', precio:6600, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'503', cat:'desayuno', nombre:'Bolitas de Chocolate', precio:7200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'504', cat:'desayuno', nombre:'Aritos Frutales', precio:8000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'192', cat:'desayuno', nombre:'Granola con Copos Naturales + Almendras + Pasas', precio:7500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'510', cat:'desayuno', nombre:'Almohaditas Rellenas de Frutilla / Limón / Avellana', precio:7900, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'511', cat:'desayuno', nombre:'Almohaditas Rellenas de Chocolate', precio:8500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'515', cat:'desayuno', nombre:'Almohaditas 2 Salvados', precio:6500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'501', cat:'desayuno', nombre:'Tutuca de Maíz Dulce', precio:5800, unidad:'Kilo', opciones:['1','2','3','4','5'] },
+  { id:'1984', cat:'desayuno', nombre:'Quinoa Pop 100g - Yin Yang Paquete', precio:1000, unidad:'100g', opciones:['1','2','3','4','5'] },
+  { id:'2102', cat:'desayuno', nombre:'Barra Íntegra Avena, Cajú y Arándano Sin Cons.', precio:2000, unidad:'unidad', opciones:['1','2','3','4','5'] },
+  { id:'2101', cat:'desayuno', nombre:'Barra Íntegra Cacao y Chocolate Sin Cons.', precio:2000, unidad:'unidad', opciones:['1','2','3','4','5'] },
+  { id:'2094', cat:'desayuno', nombre:'Barra Íntegra Semilla y Arándano Sin Cons.', precio:2000, unidad:'unidad', opciones:['1','2','3','4','5'] },
+  // CONFITURAS
+  { id:'84', cat:'confituras', nombre:'Almendras con Chocolate con Leche', precio:39800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'752', cat:'confituras', nombre:'Almendras con Chocolate Blanco', precio:39800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'86', cat:'confituras', nombre:'Avellanas con Chocolate', precio:43000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'601', cat:'confituras', nombre:'Balón Cereal con Chocolate', precio:35000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'4863', cat:'confituras', nombre:'Chips de Chocolate Semiamargo Arcor', precio:15000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'4865', cat:'confituras', nombre:'Chips de Chocolate Blanco', precio:15000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'999', cat:'confituras', nombre:'Chocolate Taza Semiamargo Águila', precio:33000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'69', cat:'confituras', nombre:'Garrapiñadas de Maní', precio:8000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'83', cat:'confituras', nombre:'Lentejas de Chocolate "Rocklets"', precio:24000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'191', cat:'confituras', nombre:'Maní con Chocolate', precio:22000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'978', cat:'confituras', nombre:'Bolita de Naranja con Chocolate', precio:0, unidad:'kg', stock:false },
+  { id:'979', cat:'confituras', nombre:'Arándano con Chocolate', precio:31000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'70', cat:'confituras', nombre:'Pasas de Uva con Chocolate', precio:29000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'799', cat:'confituras', nombre:'Bananita de Cereal Bañada en Chocolate', precio:40000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  // FRUTAS DESHIDRATADAS
+  { id:'111', cat:'frutasdesh', nombre:'Higos Blancos Premium', precio:0, unidad:'kg', stock:false },
+  { id:'102', cat:'frutasdesh', nombre:'Higos Negros', precio:15500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'112', cat:'frutasdesh', nombre:'Cereza Glaseada Entera', precio:34000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2136', cat:'frutasdesh', nombre:'Arándanos Deshidratados', precio:17500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'94', cat:'frutasdesh', nombre:'Dátiles con Carozo', precio:10000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'62', cat:'frutasdesh', nombre:'Banana Chip Disecada', precio:16000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'20', cat:'frutasdesh', nombre:'Ciruela Sin Carozo Bon Bon Premium', precio:11000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'105', cat:'frutasdesh', nombre:'Frutas Glaseadas Surtidas', precio:13500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'96', cat:'frutasdesh', nombre:'Durazno Medianos', precio:19800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'161', cat:'frutasdesh', nombre:'Bayas de Goji (China)', precio:3000, unidad:'50 GRS', opciones:['1','2','3','4','5'] },
+  // VARIOS
+  { id:'58', cat:'varios', nombre:'Aceite de Oliva Extra Virgen', precio:18000, unidad:'500 ml', opciones:['1','2','3','4','5'] },
+  { id:'5802', cat:'varios', nombre:'Aceite de Oliva Extra Virgen 2 Lts', precio:53000, unidad:'2 Lts', opciones:['1','2','3','4','5'] },
+  { id:'5901', cat:'varios', nombre:'Vinagre de Sidra de Manzana Orgánico', precio:11000, unidad:'250 cm3', opciones:['1','2','3','4','5'] },
+  { id:'5902', cat:'varios', nombre:'Aceite de Palta Extra Virgen', precio:0, unidad:'500 cm3', stock:false },
+  { id:'59', cat:'varios', nombre:'Aceite de Coco Neutro 660cm³', precio:13500, unidad:'660 cm³', opciones:['1','2','3','4','5'] },
+  { id:'593', cat:'varios', nombre:'Aceite de Coco Neutro 360cm³', precio:6200, unidad:'360 cm³', opciones:['1','2','3','4','5'] },
+  { id:'68', cat:'varios', nombre:'Azúcar Impalpable', precio:3500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'2047', cat:'varios', nombre:'Azúcar Integral Mascabo', precio:4800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'67', cat:'varios', nombre:'Azúcar Negra', precio:3500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'66', cat:'varios', nombre:'Azúcar Rubia', precio:3500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'169', cat:'varios', nombre:'Azúcar Integral de Coco', precio:18600, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'178', cat:'varios', nombre:'Hojas de Stevia', precio:4500, unidad:'100 gr', opciones:['1','2','3','4','5'] },
+  { id:'5803', cat:'varios', nombre:'Stevia Líquida Kony', precio:4400, unidad:'200 ML', opciones:['1','2','3','4','5'] },
+  { id:'52', cat:'varios', nombre:'Cacao Amargo Puro', precio:19500, unidad:'Kilo', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'54', cat:'varios', nombre:'Coco Rallado', precio:12000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'154', cat:'varios', nombre:'Coco Escama', precio:34000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'254', cat:'varios', nombre:'Leche de Coco en Polvo', precio:27000, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'247', cat:'varios', nombre:'Sal Rosada del Himalaya Molida Fina', precio:4300, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'247G', cat:'varios', nombre:'Sal Rosada del Himalaya Gruesa', precio:4800, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'M47F', cat:'varios', nombre:'Sal Marina Fina Macrozen (Paquete)', precio:2500, unidad:'500 G', opciones:['1','2','3','4','5'] },
+  { id:'M47G', cat:'varios', nombre:'Sal Marina Gruesa Macrozen (Paquete)', precio:2500, unidad:'500 G', opciones:['1','2','3','4','5'] },
+  { id:'411', cat:'varios', nombre:'Hongos Bolletus', precio:3500, unidad:'100 GRS', opciones:['1','2','3','4','5'] },
+  { id:'1473', cat:'varios', nombre:'Yerba Agroecológica Kalena', precio:4300, unidad:'500 g', opciones:['1','2','3','4','5'] },
+  { id:'1474', cat:'varios', nombre:'Yerba Agroecológica Despalada Kalena', precio:5200, unidad:'500 g', opciones:['1','2','3','4','5'] },
+  { id:'1647', cat:'varios', nombre:'Polvo de Hornear', precio:6500, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'164801', cat:'varios', nombre:'Bicarbonato de Sodio', precio:4200, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'13512', cat:'varios', nombre:'Leche de Almendras Sin Azúcar Liviana', precio:4300, unidad:'1 litro', opciones:['1','2','3','4','5'] },
+  { id:'4151', cat:'varios', nombre:'Pasta de Maní', precio:3100, unidad:'370 GR', opciones:['1','2','3','4','5'] },
+  { id:'14401', cat:'varios', nombre:'Miel Premium Pura de Navarro Nueva Cosecha', precio:6000, unidad:'500g', opciones:['1','2','3','4','5'] },
+  { id:'2073', cat:'varios', nombre:'Dulce de Leche con Stevia', precio:8200, unidad:'400 GRS', opciones:['1','2','3','4','5'] },
+  { id:'255', cat:'varios', nombre:'Tomate Secos Premium', precio:19900, unidad:'kg', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+  { id:'5805', cat:'varios', nombre:'Polen de Flor', precio:3700, unidad:'100 grs', opciones:['1','2','3','4','5'] },
+  { id:'1499', cat:'varios', nombre:'Manteca Clarificada Ghee, Frasco', precio:14600, unidad:'300 GRS', opciones:['1','2','3','4','5'] },
+  { id:'1429', cat:'varios', nombre:'Esencia de Vainilla - Frasco', precio:1500, unidad:'125 cc', opciones:['1','2','3','4','5'] },
+  { id:'1430', cat:'varios', nombre:'Gelatina Sin Sabor', precio:35000, unidad:'Kilo', opciones:['1/4','1/2','1kg','2kg','3kg','4kg','5kg'] },
+];
+
+// ====== STATE ======
+let carrito = {};
+let categoriaActiva = 'todos';
+let busqueda = '';
+
+try {
+  const saved = localStorage.getItem('tukura_carrito');
+  if (saved) carrito = JSON.parse(saved);
+} catch(e) {}
+
+function guardarCarrito() {
+  try { localStorage.setItem('tukura_carrito', JSON.stringify(carrito)); } catch(e) {}
+}
+
+// ====== RENDER CATEGORIAS ======
+function renderCategorias() {
+  const cont = document.getElementById('categorias-scroll');
+  let html = `<button class="cat-btn active" onclick="setCat('todos')" id="cat-todos">Todos</button>`;
+  CATEGORIAS.forEach(c => {
+    html += `<button class="cat-btn" onclick="setCat('${c.id}')" id="cat-${c.id}">${c.nombre}</button>`;
+  });
+  cont.innerHTML = html;
+}
+
+function setCat(id) {
+  categoriaActiva = id;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('cat-' + id)?.classList.add('active');
+  filtrar();
+}
+
+// ====== RENDER PRODUCTOS ======
+function renderProductos() {
+  const q = busqueda.toLowerCase();
+  const cont = document.getElementById('productos-container');
+  let html = '';
+  let totalVisible = 0;
+
+  CATEGORIAS.forEach(cat => {
+    const prods = PRODUCTOS.filter(p => {
+      const matchCat = categoriaActiva === 'todos' || p.cat === categoriaActiva;
+      const matchQ = !q || p.nombre.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+      return matchCat && matchQ && p.cat === cat.id;
+    });
+
+    if (!prods.length) return;
+    totalVisible += prods.length;
+
+    html += `<div class="categoria-titulo">${cat.icono} ${cat.nombre.split(' ').slice(1).join(' ')}</div>`;
+    html += `<div class="productos-grid">`;
+    prods.forEach(p => {
+      const sinStock = p.stock === false;
+      html += `
+        <div class="producto-card ${sinStock ? 'sin-stock' : ''}">
+          <div class="prod-codigo">#${p.id}</div>
+          <div class="prod-nombre">${p.nombre}</div>
+          ${sinStock
+            ? `<span class="prod-stock-badge">Sin stock</span>`
+            : `<div class="prod-precio">$${p.precio.toLocaleString('es-AR')} <span class="prod-unidad">/ ${p.unidad}</span></div>
+               <div class="cantidad-control">
+                 <select class="cantidad-select" id="sel-${p.id}">
+                   ${p.opciones.map(o => `<option value="${o}">${o}</option>`).join('')}
+                 </select>
+                 <button class="btn-agregar" onclick="agregar('${p.id}')" id="btn-${p.id}">+ Agregar</button>
+               </div>`
+          }
+        </div>`;
+    });
+    html += `</div>`;
+  });
+
+  cont.innerHTML = html;
+  const sr = document.getElementById('sin-resultados');
+  sr.classList.toggle('visible', totalVisible === 0);
+}
+
+function filtrar() {
+  busqueda = document.getElementById('buscador').value;
+  document.getElementById('search-clear').style.display = busqueda ? 'block' : 'none';
+  renderProductos();
+}
+
+function limpiarBusqueda() {
+  document.getElementById('buscador').value = '';
+  busqueda = '';
+  document.getElementById('search-clear').style.display = 'none';
+  renderProductos();
+}
+
+// ====== MULTIPLICADOR ======
+function calcularMultiplicador(cantidad) {
+  if (cantidad === '1/4') return 0.25;
+  if (cantidad === '1/2') return 0.5;
+  const m = cantidad.match(/^(\d+(?:\.\d+)?)kg$/i);
+  if (m) return parseFloat(m[1]);
+  const n = parseFloat(cantidad);
+  return isNaN(n) ? 1 : n;
+}
+
+// ====== CARRITO ======
+function agregar(id) {
+  const sel = document.getElementById('sel-' + id);
+  const cantidad = sel ? sel.value : '1';
+  const prod = PRODUCTOS.find(p => p.id === id);
+  if (!prod) return;
+
+  const mult = calcularMultiplicador(cantidad);
+  const precioLinea = Math.round(prod.precio * mult);
+
+  const key = id + '|' + cantidad;
+  if (carrito[key]) {
+    carrito[key].qty++;
+  } else {
+    carrito[key] = { id, nombre: prod.nombre, precioBase: prod.precio, precioLinea, cantidad, qty: 1 };
+  }
+
+  guardarCarrito();
+  const btn = document.getElementById('btn-' + id);
+  if (btn) {
+    btn.textContent = '✓ Agregado';
+    btn.classList.add('agregado');
+    setTimeout(() => {
+      btn.textContent = '+ Agregar';
+      btn.classList.remove('agregado');
+    }, 1200);
+  }
+  actualizarCarritoUI();
+}
+
+function quitar(key) {
+  delete carrito[key];
+  guardarCarrito();
+  actualizarCarritoUI();
+}
+
+function vaciarCarrito() {
+  carrito = {};
+  guardarCarrito();
+  actualizarCarritoUI();
+}
+
+function actualizarCarritoUI() {
+  const items = Object.entries(carrito);
+  const total = items.reduce((s, [, it]) => s + it.precioLinea * it.qty, 0);
+  const count = items.reduce((s, [, it]) => s + it.qty, 0);
+
+  document.getElementById('badge-count').textContent = count;
+  document.getElementById('fab-badge').textContent = count;
+
+  const fmt = n => '$' + n.toLocaleString('es-AR');
+  document.getElementById('total-valor').textContent = fmt(total);
+  document.getElementById('total-valor-m').textContent = fmt(total);
+
+  const pct = Math.min(100, Math.round((total / MINIMO_ENVIO) * 100));
+  const falta = Math.max(0, MINIMO_ENVIO - total);
+  const textoProgreso = falta > 0
+    ? `${fmt(total)} / ${fmt(MINIMO_ENVIO)} para envío gratis`
+    : '🎉 ¡Tenés envío gratis!';
+  ['', '-m'].forEach(s => {
+    document.getElementById('progreso-texto' + s).textContent = textoProgreso;
+    document.getElementById('progreso-pct' + s).textContent = pct + '%';
+    document.getElementById('progreso-bar' + s).style.width = pct + '%';
+  });
+
+  let html = '';
+  if (!items.length) {
+    html = '<div class="carrito-vacio">Seleccioná productos para armar tu pedido</div>';
+  } else {
+    items.forEach(([key, it]) => {
+      html += `
+        <div class="carrito-item">
+          <div class="item-info">
+            <div class="item-nombre">${it.nombre}</div>
+            <div class="item-detalle">${it.cantidad} × ${it.qty} → $${it.precioLinea.toLocaleString('es-AR')} c/u</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px">
+            <span class="item-precio">${'$' + (it.precioLinea * it.qty).toLocaleString('es-AR')}</span>
+            <button class="btn-quitar" onclick="quitar('${key}')" title="Quitar">✕</button>
+          </div>
+        </div>`;
+    });
+  }
+  document.getElementById('carrito-items').innerHTML = html;
+  document.getElementById('carrito-items-m').innerHTML = html;
+}
+
+function enviarWhatsapp(e) {
+  e.preventDefault();
+  const items = Object.values(carrito);
+  if (!items.length) { alert('Tu pedido est\u00E1 vac\u00EDo. Agreg\u00E1 productos primero.'); return; }
+
+  const nombre = document.getElementById('nombre').value || document.getElementById('nombre-m').value || '';
+  const direccion = document.getElementById('direccion').value || document.getElementById('direccion-m').value || '';
+  const total = items.reduce((s, it) => s + it.precioLinea * it.qty, 0);
+
+  // Emojis via String.fromCodePoint - unico metodo garantizado
+  const eCarrito  = String.fromCodePoint(0x1F6D2);
+  const eCaja     = String.fromCodePoint(0x1F4E6);
+  const ePersona  = String.fromCodePoint(0x1F464);
+  const ePin      = String.fromCodePoint(0x1F4CD);
+  const eDinero   = String.fromCodePoint(0x1F4B0);
+  const eCamion   = String.fromCodePoint(0x1F69A);
+  const eCel      = String.fromCodePoint(0x1F4F1);
+  const eMail     = String.fromCodePoint(0x1F4E7);
+  const sep       = '\u2501'.repeat(20);
+  const bullet    = '\u2022';
+
+  let msg = eCarrito + ' *PEDIDO TUKURA - MAYO 2026*\n';
+  msg += sep + '\n';
+  if (nombre) msg += ePersona + ' *Nombre:* ' + nombre + '\n';
+  if (direccion) msg += ePin + ' *Direcci\u00F3n:* ' + direccion + '\n';
+  if (nombre || direccion) msg += sep + '\n';
+
+  const porCat = {};
+  items.forEach(it => {
+    const prod = PRODUCTOS.find(p => p.id === it.id);
+    const cat = prod ? prod.cat : 'varios';
+    if (!porCat[cat]) porCat[cat] = [];
+    porCat[cat].push(it);
+  });
+
+  const catNombres = {};
+  CATEGORIAS.forEach(c => { catNombres[c.id] = c.nombre; });
+
+  let totalProductos = 0;
+  Object.keys(porCat).forEach(catId => {
+    const catNombre = catNombres[catId] || catId;
+    // Quitar emoji del nombre de categoria para que no se rompa
+    const nombreLimpio = catNombre.replace(/\p{Emoji}/gu, '').trim();
+    msg += eCaja + ' *' + nombreLimpio.toUpperCase() + '*\n';
+    porCat[catId].forEach(it => {
+      const subtotal = it.precioLinea * it.qty;
+      totalProductos += it.qty;
+      msg += bullet + ' ' + it.nombre.toUpperCase() + '\n';
+      msg += '  C\u00F3d: ' + it.id + ' | ' + it.cantidad + (it.qty > 1 ? ' x' + it.qty : '') + ' | $' + subtotal.toLocaleString('es-AR') + '\n';
+    });
+  });
+
+  msg += sep + '\n';
+  msg += ePin + ' Total de productos: ' + totalProductos + '\n';
+  msg += eDinero + ' *TOTAL: $' + total.toLocaleString('es-AR') + '*\n';
+  if (total >= MINIMO_ENVIO) msg += eCamion + ' *\u00A1ENV\u00CDO GRATIS!*\n';
+  msg += eCel + ' Contacto: 1133485591\n';
+  msg += eMail + ' niconehuen2007@gmail.com';
+
+  const url = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+}
+
+// ====== DRAWER MOBILE ======
+function abrirDrawer() {
+  document.getElementById('carrito-overlay').classList.add('abierto');
+  document.body.style.overflow = 'hidden';
+}
+function cerrarDrawer(e) {
+  if (e.target === document.getElementById('carrito-overlay')) {
+    document.getElementById('carrito-overlay').classList.remove('abierto');
+    document.body.style.overflow = '';
+  }
+}
+function toggleCarrito() { abrirDrawer(); }
+
+// ====== INIT ======
+renderCategorias();
+renderProductos();
+actualizarCarritoUI();
+</script>
+</body>
+</html>
